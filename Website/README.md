@@ -15,9 +15,9 @@ Kein Build-Schritt nötig: Ordner auf GitHub Pages (oder einen beliebigen Webser
 | `danke.html` | Sendebestätigung Desktop / Mobil |
 | `impressum.html` | Impressum Datenschutz – 1, Impressum / Datenschutz (mobil) |
 | `datenschutz.html` | Impressum Datenschutz |
-| `shop.html` | Übersichtsseite Weissweine |
-| `produkt.html` | Produktseite – 1 |
 | Menü-Overlay (alle Seiten, mobil) | Shop 1 / Menü |
+
+**Wein kaufen** verlinkt vorerst auf die Preisliste (`assets/preisliste.pdf`, neuer Tab) – wie auf der Coming-Soon-Seite. Shop-Übersicht und Produktseite sind aus dem Build genommen (in `tools/build.py` deaktiviert, Styles/Skripte bleiben für später erhalten). Die Buttons in den Lagen-Dialogen führen ebenfalls zur Preisliste.
 
 ## Verhalten (aus den Screen-Varianten abgeleitet – im XD waren keine Klickpfade verdrahtet)
 
@@ -30,7 +30,6 @@ Kein Build-Schritt nötig: Ordner auf GitHub Pages (oder einen beliebigen Webser
 - **Mobil-Menü** über den „M“-Button, schließen per ×-Button oder Esc.
 - **Event-Karussell** mit Pfeilen (Desktop) bzw. Wischen (mobil); Event-Detail mit Vor/Zurück-Pfeilen.
 - **Kontaktformular** prüft die Pflichtfelder und leitet zur Sendebestätigung weiter.
-- **Shop**: Filter-Checkboxen, Produkt-Tabs (Pfeiltasten-Navigation), Warenkorb-Zähler (Demo).
 
 ## Footer
 
@@ -40,7 +39,6 @@ Desktop: Footer „in der Ecke“ (bündig an Rail und unterer Navigation) ist S
 
 - Kontaktformular hat noch keinen Versand: in `js/main.js` (TODO) einen Dienst anbinden (z. B. Formspree oder eigener Endpoint).
 - Ticketkauf leitet vorerst auf das Kontaktformular um (TODO in `js/main.js`).
-- Shop ist eine statische Demo (Dummy-Produkte „Beispiel Produktname …“, kein echter Warenkorb).
 - Platzhalter aus dem Design: Lorem-ipsum-Texte, „20XXer“, „xx.xx.2026 | xx:xx Uhr“, „Max Katz, [X.] Generation“.
 - Links „Lieferung & Versand“ und „AGB“ zeigen ins Leere (Seiten fehlen im Design), Social-Links auf die generischen Startseiten von Facebook/Instagram.
 - Weingut-Seite: Der zweite Absatz neben „Familie, Wein, Heimat.“ ist im XD pink markiert (Rauenthaler Steinmächer / Rauenthal). Er widerspricht den sechs Lagen der Startseite und sollte inhaltlich geprüft werden.
@@ -49,5 +47,5 @@ Desktop: Footer „in der Ecke“ (bündig an Rail und unterer Navigation) ist S
 ## Technik
 
 - Schrift Josefin Sans, lokal eingebunden (`fonts/`, kein Google-CDN). Brandon Grotesque kommt nur in den Kartengrafiken vor.
-- Maßsystem: 1rem = 10px bei 1920px (Desktop) bzw. 375px (mobil), dazwischen skaliert. Umbruch auf das Mobil-Layout unter 1200px. Über 1920px verteilen sich Kollektion, Karte und Shop-Raster auf die volle Breite.
+- Maßsystem: 1rem = 10px bei 1920px (Desktop) bzw. 375px (mobil), dazwischen skaliert. Umbruch auf das Mobil-Layout unter 1200px. Über 1920px wachsen die Layouts mit: Kollektion, Karte, Event-Karussell, Event-Detail, Kontakt und die frei komponierte Seite „Weingut und Werte“ (proportional über Container-Einheiten).
 - Bilder als WebP; Vektor-Assets (Logo-Katze, Wortmarke, Footer-Logo, Icons) als SVG direkt aus den XD-Pfaden exportiert.

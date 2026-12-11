@@ -160,7 +160,7 @@ body:not(.shop){padding-bottom:8.8rem}
 .events-band{margin-top:0;padding:10.3rem 0 14.6rem;background:var(--events)}
 .events-band .h-sub{padding:0 var(--pad)}
 .carousel{position:relative;margin-top:9.1rem;padding:0 var(--pad)}
-.carousel__track{display:grid;grid-auto-flow:column;grid-auto-columns:42.4rem;gap:4.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.6rem .6rem 1.2rem;margin:-.6rem -.6rem -1.2rem}
+.carousel__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * 4.6rem) / 3);gap:4.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.6rem .6rem 1.2rem;margin:-.6rem -.6rem -1.2rem}
 .carousel__track::-webkit-scrollbar{display:none}
 .poster{scroll-snap-align:start;display:block;box-shadow:0 .3rem .3rem rgba(0,0,0,.16);background:#fff;transition:transform .25s,box-shadow .25s}
 .poster:hover{transform:translateY(-.6rem);box-shadow:0 1.2rem 2rem rgba(0,0,0,.16)}
@@ -171,7 +171,7 @@ body:not(.shop){padding-bottom:8.8rem}
 .carousel__btn svg{width:3rem;height:5.9rem}
 .carousel__btn:disabled{opacity:.25;cursor:default}
 
-.event{display:grid;grid-template-columns:53.6rem 52.6rem;column-gap:16.5rem;padding:10rem 0 0 19.9rem;position:relative}
+.event{display:grid;grid-template-columns:minmax(0,53.6fr) minmax(0,52.6fr);column-gap:9.3%;padding:10rem 19.9% 0 11.2%;position:relative;align-items:start}
 .event__title{font-size:3.5rem;line-height:4.2rem;letter-spacing:var(--ls)}
 .event__meta{margin-top:.7rem;font-weight:500;font-size:2.5rem;line-height:4rem;letter-spacing:var(--ls);text-transform:uppercase}
 .event__text{margin-top:2.1rem}
@@ -182,7 +182,7 @@ body:not(.shop){padding-bottom:8.8rem}
 .select::after{content:"";position:absolute;right:0;top:50%;margin-top:-.5rem;border:.7rem solid transparent;border-top:1rem solid currentColor;border-bottom:0;pointer-events:none}
 .event__poster{box-shadow:0 .3rem .3rem rgba(0,0,0,.16)}
 .event__poster img{width:100%;aspect-ratio:526/744;object-fit:cover}
-.event__nav{position:absolute;top:37.9rem;left:2.9rem;right:17rem;display:flex;justify-content:space-between;pointer-events:none}
+.event__nav{position:absolute;top:calc(50% + 2rem);transform:translateY(-50%);left:2.9rem;right:9.5%;display:flex;justify-content:space-between;pointer-events:none}
 .round{pointer-events:auto;display:grid;place-items:center;width:6.1rem;height:6.1rem;border:1px solid #000;border-radius:50%;transition:background .2s}
 .round:hover{background:#fff}
 .round svg{width:1.4rem;height:2.7rem}
@@ -190,37 +190,38 @@ body:not(.shop){padding-bottom:8.8rem}
 .p-event .footer{margin-top:19.9rem}
 
 /* =========================================================
-   Weingut & Werte – Desktop exakt nach XD-Koordinaten (Ursprung 278/1180 bzw. 278/2733)
+   Weingut & Werte – Desktop nach XD-Koordinaten, proportional zur Inhaltsbreite
+   (1 --u = 10px bei 1920px Fensterbreite, wächst auf großen Bildschirmen mit)
    ========================================================= */
-.about,.values{position:relative}
-.about{height:134.2rem}
-.values{margin-top:31.1rem;height:102.5rem}
-.about > *,.values > *{position:absolute;margin:0}
-.about__head{left:96.6rem;top:10rem;width:53.6rem}
+.about,.values{position:relative;container-type:inline-size}
+.about > *,.values > *{position:absolute;margin:0;--u:calc(100cqw / 178)}
+.about{aspect-ratio:178/134.2}
+.values{margin-top:31.1rem;aspect-ratio:178/102.5}
+.about__head{left:calc(96.6 * var(--u));top:calc(10 * var(--u));width:calc(53.6 * var(--u))}
 .about__head .h-sub{letter-spacing:0}
 .about__head .copy{margin-top:3.6rem;letter-spacing:.02em;font-weight:400}
 .about__head .copy .note{font-weight:300}
-.about__hof{left:var(--pad);top:22rem;width:78.1rem;height:49.3rem;object-fit:cover}
-.about__trauben{left:96.6rem;top:57rem;width:60.2rem;height:43.9rem;object-fit:cover}
-.about__max-text{left:var(--pad);top:81.9rem;width:32.8rem;font-size:2rem;line-height:2.9rem;letter-spacing:0}
-.about__max{left:50.3rem;top:81.9rem;width:41.6rem;height:53.5rem;object-fit:cover}
-.about__more{left:96.6rem;top:103.1rem;width:48.1rem}
+.about__hof{left:calc(13.8 * var(--u));top:calc(22 * var(--u));width:calc(78.1 * var(--u));height:calc(49.3 * var(--u));object-fit:cover}
+.about__trauben{left:calc(96.6 * var(--u));top:calc(57 * var(--u));width:calc(60.2 * var(--u));height:calc(43.9 * var(--u));object-fit:cover}
+.about__max-text{left:calc(13.8 * var(--u));top:calc(81.9 * var(--u));width:calc(32.8 * var(--u));font-size:max(2rem,14px);line-height:1.45;letter-spacing:0}
+.about__max{left:calc(50.3 * var(--u));top:calc(81.9 * var(--u));width:calc(41.6 * var(--u));height:calc(53.5 * var(--u));object-fit:cover}
+.about__more{left:calc(96.6 * var(--u));top:calc(103.1 * var(--u));width:calc(48.1 * var(--u))}
 .about__more .copy{letter-spacing:.02em}
 .about__more .btn{margin-top:4rem;min-width:38.9rem}
-.values .h-sub{left:var(--pad);top:0;width:70rem}
-.values__text{left:var(--pad);top:6.6rem;width:55.2rem}
-.values__keller{left:82.8rem;top:6.6rem;width:74rem;height:49.3rem;object-fit:cover}
-.values__michael{left:var(--pad);top:36.8rem;width:63.5rem;height:43.1rem;object-fit:cover}
-.values__michael-text{left:var(--pad);top:83.2rem;width:53.6rem}
-.values__steil{left:82rem;top:61.3rem;width:35.9rem;height:47.9rem;object-fit:cover}
-.values__steil-text{left:124.2rem;top:61.1rem;width:33.2rem}
+.values .h-sub{left:calc(13.8 * var(--u));top:0;width:calc(70 * var(--u))}
+.values__text{left:calc(13.8 * var(--u));top:6.6rem;width:calc(55.2 * var(--u))}
+.values__keller{left:calc(82.8 * var(--u));top:6.6rem;width:calc(74 * var(--u));height:calc(49.3 * var(--u));object-fit:cover}
+.values__michael{left:calc(13.8 * var(--u));top:calc(36.8 * var(--u));width:calc(63.5 * var(--u));height:calc(43.1 * var(--u));object-fit:cover}
+.values__michael-text{left:calc(13.8 * var(--u));top:calc(83.2 * var(--u));width:calc(53.6 * var(--u))}
+.values__steil{left:calc(82 * var(--u));top:calc(61.3 * var(--u));width:calc(35.9 * var(--u));height:calc(47.9 * var(--u));object-fit:cover}
+.values__steil-text{left:calc(124.2 * var(--u));top:calc(61.1 * var(--u));width:calc(33.2 * var(--u))}
 .about-mobile{display:none}
 .p-weingut .footer{margin-top:45.5rem}
 
 /* =========================================================
    Kontakt / Danke
    ========================================================= */
-.contact .form{max-width:108.8rem}
+.contact .form{max-width:72%}
 .form{display:grid;grid-template-columns:48.1rem 1fr;column-gap:4.5rem;row-gap:1.2rem;margin-top:5.6rem;max-width:108.8rem;font-weight:400}
 .field{position:relative;grid-column:1/-1;padding-top:1.4rem}
 .field--half{grid-column:auto}
@@ -235,7 +236,7 @@ body:not(.shop){padding-bottom:8.8rem}
 .form__actions{grid-column:1/-1;display:flex;justify-content:center;margin-top:3.6rem}
 .visit{padding-top:12.5rem}
 .visit address{margin-top:3.3rem;font-style:normal;font-weight:400}
-.visit__map{display:block;margin-top:6.9rem;width:108.8rem;max-width:100%;aspect-ratio:1088/672;object-fit:cover}
+.visit__map{display:block;margin-top:6.9rem;width:72%;max-width:100%;aspect-ratio:1088/672;object-fit:cover}
 .p-kontakt .footer{margin-top:15.5rem}
 .thanks{padding:10rem var(--pad) 0;text-align:center}
 .thanks .h-sub{letter-spacing:var(--ls)}
@@ -465,6 +466,7 @@ body:not(.shop){padding-bottom:8.8rem}
 
   /* Kontakt */
   .form{grid-template-columns:1fr;row-gap:3rem;margin-top:3.6rem}
+  .contact .form{max-width:none}
   .field--half{grid-column:1/-1}
   .field label{font-size:1.5rem}
   .field input,.field textarea{font-size:1.5rem}
