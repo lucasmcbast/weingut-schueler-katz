@@ -19,7 +19,7 @@ Kein Build-Schritt nötig: Ordner auf GitHub Pages (oder einen beliebigen Webser
 
 **Wein kaufen** verlinkt vorerst auf die Preisliste (`assets/preisliste.pdf`, neuer Tab) – wie auf der Coming-Soon-Seite. Shop-Übersicht und Produktseite sind aus dem Build genommen (in `tools/build.py` deaktiviert, Styles/Skripte bleiben für später erhalten). Die Buttons in den Lagen-Dialogen führen ebenfalls zur Preisliste.
 
-**Weinfotos in den Lagen-Dialogen:** Im XD gab es keine Einzelfotos (nur ein Platzhalter-Gruppenbild). Jeder Wein hat einen festen Dateinamen unter `img/weine/` (Liste in `img/weine/LIESMICH.txt`); fehlt die Datei, zeigt die Seite die Lagenflasche (`img/flasche-ortswein.webp`).
+**Weinfotos in den Lagen-Dialogen:** Im XD zeigen alle Pop-ups per Bildausschnitt dieselbe Flasche aus dem Gruppenfoto „Etikett-Auswahl“ – laut Etikett „Eltviller Sonnenberg Riesling trocken alte Rebe“. Das Gruppenfoto enthält außerdem Dunja's Liebling, Erbacher Honigberg Pinot Noir Reservé und Rheingau Riesling Cuvée Extra Trocken (freigestellt unter `img/flasche-*.webp`). Zuordnung: Der Sonnenberg-Wein zeigt seine echte Flasche; alle anderen Lagenweine zeigen die neutrale Lagenflasche (`img/flasche-ortswein.webp`), damit kein fremdes Etikett erscheint. Eigene Fotos je Wein unter `img/weine/` ablegen (Dateinamen in `img/weine/LIESMICH.txt`), sie ersetzen die Standardflasche automatisch.
 
 ## Verhalten (aus den Screen-Varianten abgeleitet – im XD waren keine Klickpfade verdrahtet)
 
