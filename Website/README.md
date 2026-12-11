@@ -46,6 +46,14 @@ Desktop: Footer „in der Ecke“ (bündig an Rail und unterer Navigation) ist S
 - Weingut-Seite: Der zweite Absatz neben „Familie, Wein, Heimat.“ ist im XD pink markiert (Rauenthaler Steinmächer / Rauenthal). Er widerspricht den sechs Lagen der Startseite und sollte inhaltlich geprüft werden.
 - Impressum/Datenschutz 1:1 aus dem XD übernommen (u. a. noch TMG-Verweise, Google Analytics/AdSense) und rechtlich prüfen lassen.
 
+## SEO und Ladezeit
+
+- Jede Seite hat Titel, Meta-Beschreibung, Canonical-Link, Open-Graph-/Twitter-Vorschau (Bilder 1200×630 in `img/og/`), Favicon und Apple-Touch-Icon.
+- Start- und Kontaktseite tragen strukturierte Daten (schema.org `Winery` mit Adresse, Telefon, Gründungsjahr 1672). Sobald die echten Social-Media-Profile feststehen, als `sameAs` in `tools/build.py` (`jsonld_winery`) ergänzen.
+- `sitemap.xml` und `robots.txt` zeigen auf `https://www.weingut-schueler-katz.de/` (Konstante `BASE` in `tools/build.py`). `danke.html` ist auf noindex gesetzt.
+- Bilder werden per `srcset` in passender Größe geladen (Varianten `-500/-700/-800/-1000/-1100/-1200/-1920`, erzeugt mit `tools/variants.py`); SVG-Logos optimiert.
+- **Staging:** Beim Deploy werden alle Seiten auf `noindex, nofollow` gesetzt und `BASE` auf die Staging-Adresse umgeschrieben, die Sitemap-Zeile in `robots.txt` entfällt. **Beim Livegang** einfach den Ordner ohne diese Anpassungen ausliefern.
+
 ## Technik
 
 - Schrift Josefin Sans, lokal eingebunden (`fonts/`, kein Google-CDN). Brandon Grotesque kommt nur in den Kartengrafiken vor.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.weingut-schueler-katz.de/sitemap.xml
