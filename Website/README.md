@@ -1,0 +1,53 @@
+# Weingut Schüler Katz – statische Website
+
+Nachbau des Adobe-XD-Prototyps „Flow 1“ (30 Screens, Stand 11.12.2026) als statisches HTML/CSS/JS.
+Kein Build-Schritt nötig: Ordner auf GitHub Pages (oder einen beliebigen Webserver) legen, fertig.
+
+## Seiten
+
+| Datei | XD-Screens |
+|---|---|
+| `index.html` | Startseite / Unsere Weine (+ Varianten 1–6), Start / Unsere Weine (mobil, + 1–6) |
+| `events.html` | Unsere Events, Events (mobil) |
+| `event-rock-im-hof.html`, `event-beats-im-hof.html`, `event-jazz-im-hof.html` | Unsere Events – 1, Events – 1 (mobil) |
+| `weingut.html` | Weingut und Werte, Über uns (mobil) |
+| `kontakt.html` | Kontakt & Anfahrt, Kontakt und Anfahrt (mobil) |
+| `danke.html` | Sendebestätigung Desktop / Mobil |
+| `impressum.html` | Impressum Datenschutz – 1, Impressum / Datenschutz (mobil) |
+| `datenschutz.html` | Impressum Datenschutz |
+| `shop.html` | Übersichtsseite Weissweine |
+| `produkt.html` | Produktseite – 1 |
+| Menü-Overlay (alle Seiten, mobil) | Shop 1 / Menü |
+
+## Verhalten (aus den Screen-Varianten abgeleitet – im XD waren keine Klickpfade verdrahtet)
+
+- **Rail links** (Katze, „seit 1672“, „Weinmacher im Rheingau“) bleibt beim Scrollen fixiert (XD: „Fix position when scrolling“).
+- **Hauptnavigation** ist wie im XD unten angedockt (fixiert am unteren Bildschirmrand, Hero füllt den Rest des ersten Bildschirms).
+- **Basis-Animationen**: Hero-Auftritt (Bild blurrt auf und zoomt, Logo, Siegel; beim Wegscrollen wird das Bild wieder leicht unscharf), Einblenden der Inhalte beim Scrollen (Flaschen und Raster gestaffelt), Hover auf Flaschen, Buttons und Navigation, weiche Überblendung der Lagenkarte, animierte Panels, Akkordeon und Menü, sanfte Seitenübergänge (View Transitions). Bei „Bewegung reduzieren“ im Betriebssystem ist alles aus.
+- **Lagenkarte**: Die Lagenbeschriftungen sind als SVG über die Karte gelegt (in der Kartengrafik selbst entfernt). Sobald die Karte ins Bild kommt, zeichnen sich nacheinander Linie, Pin und Name jeder Lage; die Pins pulsieren dezent, ein Hinweis „Klicke auf eine Lage“ erscheint. Hover/Fokus färbt die Lage blau.
+- **Lagen-Dialog**: Klick (oder Enter) öffnet eine Vollfläche – ohne Rail links und Navigation unten, mobil bildschirmfüllend. Sie öffnet sich kreisförmig aus dem angeklickten Pin, zoomt in der Kartenansicht auf die Lage und blendet Text und Weine gestaffelt ein. Blättern mit Pfeilen (auch Pfeiltasten) bzw. „Einen Hang weiter“, schließen per × oder Esc.
+- **Kollektion mobil** als Akkordeon (immer nur eine Kategorie offen).
+- **Mobil-Menü** über den „M“-Button, schließen per ×-Button oder Esc.
+- **Event-Karussell** mit Pfeilen (Desktop) bzw. Wischen (mobil); Event-Detail mit Vor/Zurück-Pfeilen.
+- **Kontaktformular** prüft die Pflichtfelder und leitet zur Sendebestätigung weiter.
+- **Shop**: Filter-Checkboxen, Produkt-Tabs (Pfeiltasten-Navigation), Warenkorb-Zähler (Demo).
+
+## Footer-Varianten
+
+Standard: Footer „schwebend“ wie im XD. Alternative „in der Ecke“ (bündig an Rail und Navigation): Klasse `footer-corner` auf `<body>` setzen. In der Vorschau gibt es dafür einen Umschalter unten rechts (erscheint nur mit `data-variants` am `<html>`-Element).
+
+## Offen / Platzhalter (vor dem Livegang)
+
+- Kontaktformular hat noch keinen Versand: in `js/main.js` (TODO) einen Dienst anbinden (z. B. Formspree oder eigener Endpoint).
+- Ticketkauf leitet vorerst auf das Kontaktformular um (TODO in `js/main.js`).
+- Shop ist eine statische Demo (Dummy-Produkte „Beispiel Produktname …“, kein echter Warenkorb).
+- Platzhalter aus dem Design: Lorem-ipsum-Texte, „20XXer“, „xx.xx.2026 | xx:xx Uhr“, „Max Katz, [X.] Generation“.
+- Links „Lieferung & Versand“ und „AGB“ zeigen ins Leere (Seiten fehlen im Design), Social-Links auf die generischen Startseiten von Facebook/Instagram.
+- Weingut-Seite: Der zweite Absatz neben „Familie, Wein, Heimat.“ ist im XD pink markiert (Rauenthaler Steinmächer / Rauenthal). Er widerspricht den sechs Lagen der Startseite und sollte inhaltlich geprüft werden.
+- Impressum/Datenschutz 1:1 aus dem XD übernommen (u. a. noch TMG-Verweise, Google Analytics/AdSense) und rechtlich prüfen lassen.
+
+## Technik
+
+- Schrift Josefin Sans, lokal eingebunden (`fonts/`, kein Google-CDN). Brandon Grotesque kommt nur in den Kartengrafiken vor.
+- Maßsystem: 1rem = 10px bei 1920px (Desktop) bzw. 375px (mobil), dazwischen skaliert. Umbruch auf das Mobil-Layout unter 1200px.
+- Bilder als WebP; Vektor-Assets (Logo-Katze, Wortmarke, Footer-Logo, Icons) als SVG direkt aus den XD-Pfaden exportiert.
