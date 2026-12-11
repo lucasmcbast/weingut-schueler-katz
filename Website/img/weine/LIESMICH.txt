@@ -1,0 +1,14 @@
+Einzelfotos der Lagenweine für die Lagen-Dialoge.
+
+Datei einfach mit genau diesem Namen hier ablegen (WebP, freigestellt auf Weiß
+oder transparent, Hochformat ca. 275 x 1200 px) – die Seite nimmt sie automatisch.
+Solange eine Datei fehlt, wird die Lagenflasche (img/flasche-ortswein.webp) gezeigt.
+
+2023er-kiedricher-klosterberg-riesling-trocken-terroir-phyllit.webp
+2025er-kiedricher-klosterberg-riesling-spaetlese.webp
+2021er-kiedricher-graefenberg-rgg-trocken.webp
+2024er-kiedricher-graefenberg-auslese.webp
+2023er-eltviller-sonnenberg-riesling-trocken-alte-rebe.webp
+20xxer-ruedesheimer-berg-schlossberg.webp
+20xxer-ruedesheimer-berg-roseneck.webp
+20xxer-ruedesheimer-berg-rottland.webp

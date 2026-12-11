@@ -19,6 +19,8 @@ Kein Build-Schritt nötig: Ordner auf GitHub Pages (oder einen beliebigen Webser
 
 **Wein kaufen** verlinkt vorerst auf die Preisliste (`assets/preisliste.pdf`, neuer Tab) – wie auf der Coming-Soon-Seite. Shop-Übersicht und Produktseite sind aus dem Build genommen (in `tools/build.py` deaktiviert, Styles/Skripte bleiben für später erhalten). Die Buttons in den Lagen-Dialogen führen ebenfalls zur Preisliste.
 
+**Weinfotos in den Lagen-Dialogen:** Im XD gab es keine Einzelfotos (nur ein Platzhalter-Gruppenbild). Jeder Wein hat einen festen Dateinamen unter `img/weine/` (Liste in `img/weine/LIESMICH.txt`); fehlt die Datei, zeigt die Seite die Lagenflasche (`img/flasche-ortswein.webp`).
+
 ## Verhalten (aus den Screen-Varianten abgeleitet – im XD waren keine Klickpfade verdrahtet)
 
 - **Rail links** (Katze, „seit 1672“, „Weinmacher im Rheingau“) bleibt beim Scrollen fixiert (XD: „Fix position when scrolling“).
