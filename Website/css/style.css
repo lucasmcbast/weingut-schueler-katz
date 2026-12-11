@@ -95,7 +95,7 @@ body:not(.shop){padding-bottom:8.8rem}
 
 /* ---------- Kollektion (Desktop-Raster) ---------- */
 .collection{padding-top:9.5rem}
-.collection__grid{display:grid;grid-template-columns:repeat(3,40rem);column-gap:15.2rem;row-gap:8rem;margin-top:8.1rem;list-style:none;padding:0}
+.collection__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:15.2rem;row-gap:8rem;margin-top:8.1rem;list-style:none;padding:0}
 .wine{display:flex;flex-direction:column;align-items:center;text-align:center}
 .wine__frame{height:65.2rem;display:flex;align-items:flex-end;justify-content:center}
 .wine__bottle{width:auto!important;max-width:none;object-fit:contain;object-position:bottom;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
@@ -104,13 +104,13 @@ body:not(.shop){padding-bottom:8.8rem}
 .wine__frame::after{content:"";position:absolute;left:50%;bottom:-.4rem;width:14rem;height:1.6rem;margin-left:-7rem;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.14),transparent);transition:transform .5s,opacity .5s;pointer-events:none}
 .wine:hover .wine__frame::after{transform:scale(.8);opacity:.6}
 .wine__title{margin-top:4.8rem;font-size:2.8rem;line-height:3.4rem;letter-spacing:var(--ls)}
-.wine__text{margin-top:2.1rem}
+.wine__text{margin-top:2.1rem;max-width:40rem}
 .collection__accordion{display:none}
 
 /* ---------- Lagen / Karte ---------- */
 .lagen{padding-top:19rem}
 .lagen .copy{margin-top:3.3rem}
-.map{display:grid;margin:-9.4rem 0 0 calc(var(--pad) * -1);width:min(169.4rem, calc(100% + var(--pad) * 2))}
+.map{display:grid;margin:-9.4rem 0 0 calc(var(--pad) * -1);width:calc(100% + var(--pad) * 2 - 8.6rem)}
 .map > *{grid-area:1/1}
 .map__stage{position:relative;align-self:start}
 .map__img{width:100%;height:auto;transition:opacity .22s ease}
@@ -287,7 +287,7 @@ body:not(.shop){padding-bottom:8.8rem}
 .check{display:inline-flex;align-items:center;gap:1.1rem;font-weight:700;font-size:1.5rem;letter-spacing:var(--ls);text-transform:uppercase;cursor:pointer;user-select:none}
 .check input{appearance:none;-webkit-appearance:none;margin:0;width:2.2rem;height:2.2rem;border:1px solid #000;border-radius:.6rem;background:#fff;box-shadow:inset 0 .3rem .3rem rgba(0,0,0,.16);display:grid;place-items:center;cursor:pointer}
 .check input:checked::after{content:"";width:1.3rem;height:.9rem;background:url("../img/icon-check.svg") center/contain no-repeat}
-.products{display:grid;grid-template-columns:repeat(4,30rem);column-gap:8.8rem;row-gap:6rem;margin:9.2rem 0 0;padding:0;list-style:none}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8.8rem;row-gap:6rem;margin:9.2rem 0 0;padding:0;list-style:none}
 .product{position:relative}
 .product[hidden]{display:none}
 .products-empty{margin-top:6rem;font-size:max(2rem,14px)}
@@ -663,10 +663,12 @@ body:not(.shop){padding-bottom:8.8rem}
 /* =========================================================
    Footer-Variante „in der Ecke“ (body.footer-corner)
    ========================================================= */
+@media (min-width: 1200px){
 body.footer-corner .footer{margin-left:0;margin-right:0;margin-bottom:0;padding-left:59.6rem;padding-bottom:7rem;min-height:36rem}
 body.footer-corner .footer__logo{left:var(--pad);top:5.6rem}
 body.footer-corner .page-end{display:none}
 body.footer-corner.shop .footer{padding-left:73.6rem}
+}
 
 /* Variantenschalter (nur Vorschau) */
 .variant-switch{position:fixed;right:2rem;bottom:calc(8.8rem + 2rem);z-index:45;display:flex;align-items:center;gap:.4rem;padding:.6rem;border-radius:3rem;background:rgba(255,255,255,.92);box-shadow:0 .4rem 2rem rgba(0,0,0,.14);font-size:13px;letter-spacing:.04em;backdrop-filter:blur(6px)}
@@ -703,8 +705,6 @@ body.footer-corner.shop .footer{padding-left:73.6rem}
   .dwine .btn{margin-top:2.6rem}
   .dlg__more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:5rem;padding:1.6rem 0;border-top:1px solid rgba(0,0,0,.15);font-size:1.5rem;letter-spacing:var(--ls);text-transform:uppercase}
   .dlg__more svg{width:2.9rem;height:2.4rem}
-  body.footer-corner .footer,body.footer-corner.shop .footer{margin-left:0;margin-bottom:0;padding:23rem 3.7rem 4rem var(--pad);min-height:0}
-  body.footer-corner .footer__logo{left:var(--pad);top:2.4rem}
   .variant-switch,.shop .variant-switch{bottom:1.4rem;right:1.4rem}
 }
 

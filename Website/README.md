@@ -32,9 +32,9 @@ Kein Build-Schritt nötig: Ordner auf GitHub Pages (oder einen beliebigen Webser
 - **Kontaktformular** prüft die Pflichtfelder und leitet zur Sendebestätigung weiter.
 - **Shop**: Filter-Checkboxen, Produkt-Tabs (Pfeiltasten-Navigation), Warenkorb-Zähler (Demo).
 
-## Footer-Varianten
+## Footer
 
-Standard: Footer „schwebend“ wie im XD. Alternative „in der Ecke“ (bündig an Rail und Navigation): Klasse `footer-corner` auf `<body>` setzen. In der Vorschau gibt es dafür einen Umschalter unten rechts (erscheint nur mit `data-variants` am `<html>`-Element).
+Desktop: Footer „in der Ecke“ (bündig an Rail und unterer Navigation) ist Standard – Klasse `footer-corner` am `<body>`, wird vom Build gesetzt. Mobil bleibt der Footer wie im XD. Ohne die Klasse erscheint die schwebende XD-Variante.
 
 ## Offen / Platzhalter (vor dem Livegang)
 
@@ -49,5 +49,5 @@ Standard: Footer „schwebend“ wie im XD. Alternative „in der Ecke“ (bünd
 ## Technik
 
 - Schrift Josefin Sans, lokal eingebunden (`fonts/`, kein Google-CDN). Brandon Grotesque kommt nur in den Kartengrafiken vor.
-- Maßsystem: 1rem = 10px bei 1920px (Desktop) bzw. 375px (mobil), dazwischen skaliert. Umbruch auf das Mobil-Layout unter 1200px.
+- Maßsystem: 1rem = 10px bei 1920px (Desktop) bzw. 375px (mobil), dazwischen skaliert. Umbruch auf das Mobil-Layout unter 1200px. Über 1920px verteilen sich Kollektion, Karte und Shop-Raster auf die volle Breite.
 - Bilder als WebP; Vektor-Assets (Logo-Katze, Wortmarke, Footer-Logo, Icons) als SVG direkt aus den XD-Pfaden exportiert.
