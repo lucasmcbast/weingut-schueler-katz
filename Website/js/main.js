@@ -106,9 +106,11 @@
       var next = document.getElementById('lage-' + order[(i + 1) % order.length]);
       $('[data-prev-name]', dlg).textContent = prev.getAttribute('data-name');
       $('[data-next-name]', dlg).textContent = next.getAttribute('data-name');
+      var cur = $('[data-cur-name]', dlg); cur.textContent = tpl.getAttribute('data-name');
+      cur.style.animation = 'none'; cur.getBoundingClientRect(); cur.style.animation = '';
       lagen.forEach(function (g) { g.setAttribute('aria-expanded', String(g.getAttribute('data-lage') === id)); });
       $('.dlg__scroll', dlg).scrollTop = 0;
-      zoomTo(parseFloat(tpl.getAttribute('data-fx')), parseFloat(tpl.getAttribute('data-fy')), mobile.matches ? 2.2 : 2.6);
+      zoomTo(parseFloat(tpl.getAttribute('data-fx')), parseFloat(tpl.getAttribute('data-fy')), mobile.matches ? 2.4 : 2.6);
     };
     var focusables = function () { return $$('button, a[href], [tabindex="0"]', dlg).filter(function (el) { return el.offsetParent !== null; }); };
 
@@ -152,6 +154,15 @@
       });
     });
     $('[data-dlg-close]', dlg).addEventListener('click', close);
+    // Wischen (mobil): links/rechts blättert zur nächsten/vorigen Lage
+    var tx0 = null, ty0 = null;
+    dlg.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+    dlg.addEventListener('touchend', function (e) {
+      if (tx0 === null || !current) return;
+      var dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+      tx0 = null;
+    }, { passive: true });
     $$('[data-dlg-next]', dlg).forEach(function (b) { b.addEventListener('click', function () { step(1); }); });
     $('[data-dlg-prev]', dlg).addEventListener('click', function () { step(-1); });
     document.addEventListener('keydown', function (e) {
@@ -168,7 +179,7 @@
     window.addEventListener('resize', function () {
       if (!current) return;
       var tpl = document.getElementById('lage-' + current);
-      zoomTo(parseFloat(tpl.getAttribute('data-fx')), parseFloat(tpl.getAttribute('data-fy')), mobile.matches ? 2.2 : 2.6, true);
+      zoomTo(parseFloat(tpl.getAttribute('data-fx')), parseFloat(tpl.getAttribute('data-fy')), mobile.matches ? 2.4 : 2.6, true);
     });
   }
 
